@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Med Prep - Founder Equity Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .landing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            border-radius: 6px;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #94a3b8;
+            margin-bottom: 50px;
+            max-width: 600px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .btn-primary {
+            padding: 18px 48px;
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(20, 184, 166, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(20, 184, 166, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 80px;
+            max-width: 900px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(20, 184, 166, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-subtitle {
+            color: #94a3b8;
+            font-size: 18px;
+        }
+
+        .project-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: #14b8a6;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .input::placeholder {
+            color: #64748b;
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .founder-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .founder-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .founder-card.submitted {
+            border-color: rgba(20, 184, 166, 0.5);
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        .founder-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .founder-status {
+            font-size: 13px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .founder-status.completed {
+            color: #14b8a6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .badge-pending {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .badge-completed {
+            background: rgba(20, 184, 166, 0.1);
+            color: #14b8a6;
+            border: 1px solid rgba(20, 184, 166, 0.3);
+        }
+
+        .founder-points {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(20, 184, 166, 0.3);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(20, 184, 166, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .category-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .category-max {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(20, 184, 166, 0.3);
+        }
+
+        .option.selected {
+            background: rgba(20, 184, 166, 0.1);
+            border-color: #14b8a6;
+        }
+
+        .radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .option.selected .radio {
+            border-color: #14b8a6;
+        }
+
+        .option.selected .radio::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #14b8a6;
+            border-radius: 50%;
+        }
+
+        .option-label {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .option-value {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .scoring-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+        }
+
+        .current-points {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-secondary {
+            padding: 14px 32px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .navigation-buttons button {
+            flex: 1;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 40px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .results-table {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            padding: 20px 24px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        th:nth-child(2), th:nth-child(3), th:nth-child(4) {
+            text-align: center;
+        }
+
+        td {
+            padding: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        td:nth-child(2), td:nth-child(3), td:nth-child(4) {
+            text-align: center;
+        }
+
+        .equity-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(20, 184, 166, 0.15);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #14b8a6;
+        }
+
+        .distribution-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .distribution-item {
+            margin-bottom: 24px;
+        }
+
+        .distribution-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .distribution-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .distribution-percent {
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .distribution-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .distribution-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #14b8a6, #06b6d4);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .action-buttons button {
+            flex: 1;
+        }
+
+        .alert {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            color: #fbbf24;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 42px; }
+            .stats-grid, .results-grid { grid-template-columns: 1fr; }
+            .scoring-header { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        let state = {
+            step: 'landing',
+            projectId: null,
+            currentFounderId: null,
+            tempScores: {}
+        };
+
+        const pointSystem = {
+            timeCommitment: [
+                { label: 'Full-time', value: 40 },
+                { label: 'Active part-time', value: 30 },
+                { label: 'Light part-time', value: 15 },
+                { label: 'Minimal involvement', value: 5 },
+                { label: 'None', value: 0 }
+            ],
+            skillValue: [
+                { label: 'Core skill', value: 25 },
+                { label: 'Strong skill', value: 18 },
+                { label: 'Support skill', value: 10 },
+                { label: 'None', value: 0 }
+            ],
+            financialInvestment: [
+                { label: 'Highest investor', value: 20 },
+                { label: 'Medium investor', value: 15 },
+                { label: 'Small investor', value: 8 },
+                { label: 'None', value: 0 }
+            ],
+            riskTaken: [
+                { label: 'Major risk (quit job)', value: 10 },
+                { label: 'Medium risk', value: 6 },
+                { label: 'Small risk', value: 3 },
+                { label: 'None', value: 0 }
+            ],
+            ideaOwnership: [
+                { label: 'Originator', value: 5 },
+                { label: 'Helped shape', value: 3 },
+                { label: 'Joined early', value: 1 },
+                { label: 'Joined later', value: 0 }
+            ]
+        };
+
+        // Storage functions using window.storage
+        async function getProject(projectId) {
+            try {
+                const result = await window.storage.get(`project:${projectId}`);
+                return result ? JSON.parse(result.value) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function saveProject(projectId, projectData) {
+            try {
+                await window.storage.set(`project:${projectId}`, JSON.stringify(projectData));
+            } catch (e) {
+                console.error('Error saving project:', e);
+            }
+        }
+
+        async function createProject(projectName, founderNames) {
+            const projectId = 'proj_' + Date.now();
+            const founders = founderNames.map(name => ({
+                id: 'founder_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                name: name,
+                scores: null,
+                totalPoints: 0,
+                submitted: false
+            }));
+            
+            const project = {
+                id: projectId,
+                name: projectName,
+                founders: founders,
+                createdAt: new Date().toISOString()
+            };
+            
+            await saveProject(projectId, project);
+            return project;
+        }
+
+        async function submitFounderScores(projectId, founderId, scores) {
+            const project = await getProject(projectId);
+            if (!project) return;
+            
+            const founder = project.founders.find(f => f.id === founderId);
+            if (founder) {
+                founder.scores = scores;
+                founder.totalPoints = Object.values(scores).reduce((sum, val) => sum + val, 0);
+                founder.submitted = true;
+                await saveProject(projectId, project);
+            }
+        }
+
+        function calculateEquity(founders) {
+            const submittedFounders = founders.filter(f => f.submitted);
+            const totalPoints = submittedFounders.reduce((sum, f) => sum + f.totalPoints, 0);
+            
+            return founders.map(founder => ({
+                ...founder,
+                equity: founder.submitted && totalPoints > 0 
+                    ? (founder.totalPoints / totalPoints) * 100 
+                    : 0
+            }));
+        }
+
+        function renderLanding() {
+            return `
+                <div class="landing">
+                    <div class="logo">
+                        <div class="logo-icon"></div>
+                        <span class="logo-text">MED PREP</span>
+                    </div>
+                    <h1>Founder Equity<br>Calculator</h1>
+                    <p class="subtitle">Define fair equity splits based on contribution, time, investment, and skill. Each founder submits independently.</p>
+                    <button class="btn-primary" onclick="state.step = 'setup'; render();">Start New Project</button>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💯</div>
+                            <div class="stat-number">100</div>
+                            <div class="stat-label">Max Points</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚖️</div>
+                            <div class="stat-number">Fair</div>
+                            <div class="stat-label">& Independent</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSetup() {
+            return `
+                <div class="container">
+                    <div class="page-header">
+                        <h2 class="page-title">Setup Project</h2>
+                        <p class="page-subtitle">Create a new equity calculation project for your startup.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h3 style="margin-bottom: 16px; font-size: 18px;">Project Details</h3>
+                        <input id="projectName" class="input" type="text" placeholder="Project Name (e.g., Med Prep Startup)">
+                        
+                        <h3 style="margin: 24px 0 16px; font-size: 18px;">Founder Names</h3>
+                        <input id="founder1" class="input" type="text" placeholder="Founder 1 Name (e.g., Daniel)">
+                        <input id="founder2" class="input" type="text" placeholder="Founder 2 Name (e.g., Todunni)">
+                        <input id="founder3" class="input" type="text" placeholder="Founder 3 Name (optional)">
+                        <input id="founder4" class="input" type="text" placeholder="Founder 4 Name (optional)">
+                        
+                        <button class="btn-primary" style="width: 100%; margin-top: 24px;" onclick="setupProject()">Create Project</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function renderFounderDashboard() {
+            const project = await getProject(state.projectId);
+            if (!project) {
+                state.step = 'landing';
+                render();
+                return '';
+            }
+
+            const foundersWithEquity = calculateEquity(project.founders);
+            const submittedCount = project.founders.filter(f => f.submitted).length;
+            const totalCount = project.founders.length;
+
+            const founderCards = foundersWithEquity.map(founder => `
+                <div class="founder-card ${founder.submitted ? 'submitted' : ''}" onclick="selectFounder('${founder.id}')">
+                    <div class="founder-name">${founder.name}</div>
+                    <div class="founder-status ${founder.submitted ? 'completed' : ''}">
+                        ${founder.submitted ? '✓ Submitted' : '⏳ Pending'}
+                    </div>
+                    ${founder.submitted ? `
+                        <div class="founder-points">${founder.totalPoints} pts</div>
+                        <div class="status-badge badge-completed">Equity: ${founder.equity.toFixed(2)}%</div>
+                    ` : `
+                        <div class="status-badge badge-pending">Click to Submit</div>
+                    `}
+                </div>
+            `).join('');
+
+            return `
+                <div class="container">
+                    <div class="page-header">
+                        <h2 class="page-title">${project.name}</h2>
+                        <p class="page-subtitle">${submittedCount} of ${totalCount} founders have submitted their scores</p>
+                    </div>
+
+                    ${submittedCount < totalCount ? `
+                        <div class="alert">
+                            ⚠️ Not all founders have submitted their scores yet. Equity calculations are based only on submitted founders.
+                        </div>
+                    ` : ''}
+
+                    <div class="founder-grid">
+                        ${founderCards}
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" onclick="state.step = 'landing'; render();">← Back to Home</button>
+                        ${submittedCount > 0 ? `<button class="btn-primary" onclick="state.step = 'results'; render();">View Results →</button>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function renderScoring() {
+            const project = await getProject(state.projectId);
+            if (!project) return '';
+
+            const founder = project.founders.find(f => f.id === state.currentFounderId);
+            if (!founder) return '';
+
+            const tempScores = state.tempScores || {};
+            const totalPoints = Object.values(tempScores).reduce((a, b) => a + b, 0);
+
+            const categories = [
+                { key: 'timeCommitment', label: 'Time Commitment', icon: '⏱️', max: 40 },
+                { key: 'skillValue', label: 'Skill Value', icon: '🎯', max: 25 },
+                { key: 'financialInvestment', label: 'Financial Investment', icon: '💰', max: 20 },
+                { key: 'riskTaken', label: 'Risk Taken', icon: '📈', max: 10 },
+                { key: 'ideaOwnership', label: 'Idea Ownership', icon: '💡', max: 5 }
+            ];
+
+            const categoriesHTML = categories.map(cat => {
+                const options = pointSystem[cat.key].map(opt => `
+                    <div class="option ${tempScores[cat.key] === opt.value ? 'selected' : ''}" 
+                         onclick="updateTempScore('${cat.key}', ${opt.value})">
+                        <div class="radio"></div>
+                        <span class="option-label">${opt.label}</span>
+                        <span class="option-value">${opt.value}</span>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="category-card">
+                        <div class="category-header">
+                            <div class="category-icon">${cat.icon}</div>
+                            <div>
+                                <div class="category-title">${cat.label}</div>
+                                <div class="category-max">Maximum ${cat.max} points</div>
+                            </div>
+                        </div>
+                        <div class="options">${options}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const allCategoriesSelected = Object.keys(pointSystem).every(key => tempScores[key] !== undefined);
+
+            return `
+                <div class="container">
+                    <div class="scoring-header">
+                        <div>
+                            <h2 class="page-title">${founder.name}</h2>
+                            <p class="page-subtitle">Select your contribution level for each category</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 14px; color: #94a3b8; margin-bottom: 8px;">Your Total Points</div>
+                            <div class="current-points">${totalPoints} pts</div>
+                        </div>
+                    </div>
+
+                    ${categoriesHTML}
+
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" onclick="cancelScoring()">← Cancel</button>
+                        <button class="btn-primary" ${!allCategoriesSelected ? 'disabled' : ''} onclick="saveScores()">
+                            Submit Scores →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function renderResults() {
+            const project = await getProject(state.projectId);
+            if (!project) return '';
+
+            const foundersWithEquity = calculateEquity(project.founders);
+            const submittedFounders = foundersWithEquity.filter(f => f.submitted);
+            const totalPoints = submittedFounders.reduce((sum, f) => sum + f.totalPoints, 0);
+            const maxPoints = Math.max(...submittedFounders.map(f => f.totalPoints), 0);
+
+            const tableRows = foundersWithEquity.map(f => `
+                <tr>
+                    <td>
+                        <div class="founder-name">${f.name}</div>
+                        <div class="founder-status ${f.submitted ? 'completed' : ''}">${f.submitted ? 'Submitted' : 'Not submitted'}</div>
+                    </td>
+                    <td><strong>${f.submitted ? f.totalPoints : '-'}</strong></td>
+                    <td>${f.submitted && totalPoints > 0 ? ((f.totalPoints / totalPoints) * 100).toFixed(2) + '%' : '-'}</td>
+                    <td>${f.submitted ? `<span class="equity-badge">${f.equity.toFixed(2)}%</span>` : '-'}</td>
+                </tr>
+            `).join('');
+
+            const distribution = submittedFounders.map(f => `
+                <div class="distribution-item">
+                    <div class="distribution-header">
+                        <span class="distribution-name">${f.name}</span>
+                        <span class="distribution-percent">${f.equity.toFixed(2)}%</span>
+                    </div>
+                    <div class="distribution-bar">
+                        <div class="distribution-fill" style="width: ${f.equity}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            return `
+                <div class="container">
+                    <div class="page-header">
+                        <h2 class="page-title">Equity Breakdown</h2>
+                        <p class="page-subtitle">${project.name} - Based on ${submittedFounders.length} submitted score(s)</p>
+                    </div>
+
+                    ${submittedFounders.length < project.founders.length ? `
+                        <div class="alert">
+                            ℹ️ ${project.founders.length - submittedFounders.length} founder(s) haven't submitted yet. Equity shown is based on submitted founders only.
+                        </div>
+                    ` : ''}
+
+                    <div class="results-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Total Points</div>
+                            <div class="metric-value">${totalPoints}</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Submitted</div>
+                            <div class="metric-value">${submittedFounders.length}/${project.founders.length}</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Highest Score</div>
+                            <div class="metric-value">${maxPoints}</div>
+                        </div>
+                    </div>
+
+                    <div class="results-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Founder</th>
+                                    <th>Points</th>
+                                    <th>% of Total</th>
+                                    <th>Equity</th>
+                                </tr>
+                            </thead>
+                            <tbody>${tableRows}</tbody>
+                        </table>
+                    </div>
+
+                    ${submittedFounders.length > 0 ? `
+                        <div class="distribution-section">
+                            <h3 class="section-title">📊 Equity Distribution (Submitted Founders)</h3>
+                            ${distribution}
+                        </div>
+                    ` : ''}
+
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="state.step = 'dashboard'; render();">← Back to Dashboard</button>
+                        <button class="btn-primary" onclick="window.print()">📥 Download PDF</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateTempScore(category, value) {
+            state.tempScores[category] = value;
+            render();
+        }
+
+        async function setupProject() {
+            const projectName = document.getElementById('projectName').value.trim();
+            const founderNames = [
+                document.getElementById('founder1').value.trim(),
+                document.getElementById('founder2').value.trim(),
+                document.getElementById('founder3').value.trim(),
+                document.getElementById('founder4').value.trim()
+            ].filter(name => name);
+
+            if (!projectName) {
+                alert('Please enter a project name');
+                return;
+            }
+
+            if (founderNames.length < 2) {
+                alert('Please enter at least 2 founder names');
+                return;
+            }
+
+            const project = await createProject(projectName, founderNames);
+            state.projectId = project.id;
+            state.step = 'dashboard';
+            render();
+        }
+
+        function selectFounder(founderId) {
+            state.currentFounderId = founderId;
+            state.tempScores = {};
+            state.step = 'scoring';
+            render();
+        }
+
+        async function saveScores() {
+            await submitFounderScores(state.projectId, state.currentFounderId, state.tempScores);
+            state.tempScores = {};
+            state.currentFounderId = null;
+            state.step = 'dashboard';
+            render();
+        }
+
+        function cancelScoring() {
+            state.tempScores = {};
+            state.currentFounderId = null;
+            state.step = 'dashboard';
+            render();
+        }
+
+        async function render() {
+            const app = document.getElementById('app');
+            let content = '';
+            
+            if (state.step === 'landing') {
+                content = renderLanding();
+            } else if (state.step === 'setup') {
+                content = renderSetup();
+            } else if (state.step === 'dashboard') {
+                content = await renderFounderDashboard();
+            } else if (state.step === 'scoring') {
+                content = await renderScoring();
+            } else if (state.step === 'results') {
+                content = await renderResults();
+            }
+            
+            app.innerHTML = content;
+        }
+
+        render();
+    </script>
+</body>
+</html>
